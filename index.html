@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Engineer Hamdy</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <meta name="description" content="Engineer Hamdy - Full Stack Engineer designing scalable systems and premium digital solutions.">
+  <meta name="author" content="Engineer Hamdy">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade">
+
+<!-- Loader -->
+<div id="loader">
+  <span>Initializing System...</span>
+</div>
+
+<!-- Cursor & Effects -->
+<div class="cursor"></div>
+<div class="noise"></div>
+<canvas id="particles"></canvas>
+
+
+<!-- HERO -->
+<header class="hero hero-grid">
+  <div class="hero-text">
+    <h1 class="name-ar">المهندس حمدي</h1>
+
+    <p class="subtitle">
+      Full-Stack Engineer<br>
+      Designing scalable systems & premium digital solutions
+    </p>
+
+    <div class="hero-buttons">
+      <a href="projects.html" class="btn primary">Projects</a>
+      <a href="contact.html" class="btn outline">Contact</a>
+    </div>
+  </div>
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</header>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy reveal">
+  <p>البرمجة مش كود</p>
+  <p class="en">Programming is a way of thinking</p>
+</section>
+
+<!-- LINKS -->
+<section class="links reveal">
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="cv.html">About</a>
+</section>
+
+<script src="main.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== FIXED IMAGE STACK (NO OVERLAP ISSUES) ===== -->
+<style>
+.image-stack-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.image-stack {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.image-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(59,130,246,0.45);
+  transition: transform 0.4s ease;
+}
+
+.image-card img {
+  width: 100%;
+  display: block;
+}
+
+/* حركة خفيفة */
+.image-card:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* Animation عند الظهور */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+
+
+    <div class="image-card">
+      <img src="https://plus.unsplash.com/premium_photo-1764702396453-2ce2efb18327?w=300&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDQ3fHx8ZW58MHx8fHx8" loading="lazy" alt="">
+    </div>
+
+  </div>
+</div>
+
+<script>
+const revealEl = document.querySelector('.reveal');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.3 });
+
+observer.observe(revealEl);
+</script>
+<!-- ===== END FIXED IMAGE STACK ===== -->
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  
+
+
+
+
+
+
+
+
+.contact-wrapper {
+    position: fixed;
+    right: 28px;
+    bottom: 40px;
+    z-index: 9999;
+  }
+
+
+
+
+
+
+
+
+.whatsapp{
+ 
+  background: #25D366;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 16px;
+  z-index: 9999;
+}
+
+
+@media (max-width: 768px) {
+  .whatsapp {
+    right: 50%;
+    left: auto;
+    transform: translateX(50%);
+    bottom: 15px;
+    padding: 12px 20px;
+    font-size: 15px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .main-btn {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 15px 35px rgba(0,0,0,0.8);
+    transition: 0.3s;
+  }
+
+  .main-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .main-btn svg {
+    width: 26px;
+    height: 26px;
+    fill: #3b82f6;
+  }
+
+  .contact-menu {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: 0.35s ease;
+  }
+
+  .contact-wrapper.open .contact-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .contact-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 12px 28px rgba(0,0,0,0.7);
+    transition: 0.3s;
+  }
+
+  .contact-btn:hover {
+    transform: scale(1.12);
+  }
+
+  .contact-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+  }
+
+  /* Tooltip */
+  .contact-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 68px;
+    background: #111;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(10px);
+    transition: 0.3s;
+  }
+
+  .contact-btn:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Accent Colors */
+  .whatsapp { border-left: 3px solid #25d366; }
+  .facebook { border-left: 3px solid #1877f2; }
+  .instagram { border-left: 3px solid #d62976; }
+  .phone { border-left: 3px solid #3b82f6; }
+
+  /* WhatsApp Pulse */
+  .whatsapp {
+    animation: pulse 3s infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow:
+        0 0 0 1px rgba(37,211,102,0.2),
+        0 12px 28px rgba(0,0,0,0.7);
+    }
+    50% {
+      box-shadow:
+        0 0 0 1px rgba(37,211,102,0.6),
+        0 12px 38px rgba(37,211,102,0.4);
+    }
+    100% {
+      box-shadow:
+        0 0 0 1px rgba(37,211,102,0.2),
+        0 12px 28px rgba(0,0,0,0.7);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-wrapper {
+      right: 18px;
+      bottom: 30px;
+    }
+  }
+</style>
+
+<div class="contact-wrapper" id="contactWrapper">
+
+  <!-- Main Toggle Button -->
+  <div class="main-btn" id="toggleBtn" aria-label="Contact Menu">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/>
+    </svg>
+  </div>
+
+  <!-- Hidden Menu -->
+  <div class="contact-menu">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/201094855679"
+       target="_blank"
+       class="contact-btn whatsapp"
+       data-tooltip="WhatsApp">
+      <svg viewBox="0 0 32 32">
+        <path d="M16 3A13 13 0 0 0 3 16a13 13 0 0 0 13 13a13 13 0 0 0 13-13A13 13 0 0 0 16 3z"/>
+      </svg>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/share/1Eq4n7idBd/"
+       target="_blank"
+       class="contact-btn facebook"
+       data-tooltip="Facebook">
+      <svg viewBox="0 0 24 24">
+        <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1z"/>
+      </svg>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/hamdy.alrifai1"
+       target="_blank"
+       class="contact-btn instagram"
+       data-tooltip="Instagram">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2.2c3.2 0 3.6 0 4.9.1z"/>
+      </svg>
+    </a>
+
+    <!-- Phone -->
+    <a href="tel:01094855679"
+       class="contact-btn phone"
+       data-tooltip="Call Now">
+      📞
+    </a>
+
+  </div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById("toggleBtn");
+  const wrapper = document.getElementById("contactWrapper");
+
+  toggleBtn.addEventListener("click", () => {
+    wrapper.classList.toggle("open");
+  });
+</script>
+<!-- END FLOATING CONTACT MENU -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= PROFESSIONAL SECTIONS ================= -->
+<style>
+  .section {
+    padding: 120px 20px;
+    background: #0a0a0a;
+    color: #ffffff;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  p {
+    opacity: 0.8;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: 1px solid #3b82f6;
+    background: transparent;
+    color: #3b82f6;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .btn.primary {
+    background: #3b82f6;
+    color: black;
+  }
+
+  .btn:hover {
+    transform: translateY(-4px);
+  }
+
+  /* SERVICES */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+  }
+
+  .card {
+    background: #111;
+    padding: 30px;
+    border-radius: 16px;
+    transition: 0.4s;
+    box-shadow: 0 0 0 rgba(59,130,246,0);
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 40px rgba(59,130,246,0.4);
+  }
+
+  .card span {
+    display: block;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #3b82f6;
+  }
+
+  /* WHY ME */
+  .why-list {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+  }
+
+  .why-item {
+    padding-left: 20px;
+    border-left: 3px solid #3b82f6;
+  }
+
+  /* FOOTER CTA */
+  .final-cta {
+    background: linear-gradient(135deg, #0a0a0a, #111);
+    border-radius: 20px;
+    padding: 60px 30px;
+    text-align: center;
+  }
+
+  /* ANIMATION */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.2s; }
+  .delay-2 { animation-delay: 0.4s; }
+  .delay-3 { animation-delay: 0.6s; }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="section">
+  <div class="container center fade-up">
+    <h1>تحويل الأفكار المعقدة إلى تجارب رقمية سلسة.</h1>
+    <p>
+      أنا <strong>المهندس حمدي</strong>، مطور ويب متكامل ومصمم UX/UI.
+      أجمع بين قوة الكود وجمالية التصميم لإنشاء مواقع لا تُنسى.
+    </p>
+
+    <div class="hero-cta">
+      <a href="portfolio.html" class="btn primary">
+  شاهد محفظة أعمالي
+</a>
+      <a href="https://wa.me/201094855679" target="_blank" class="btn">
+  تواصل معي للمشروع التالي
+</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES SECTION ========== -->
+<section class="section">
+  <div class="container fade-up delay-1">
+    <h2 class="center">خدمات مصممة لإطلاق العنان لإمكاناتك الرقمية</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>تطوير الواجهات المتقدمة</h3>
+        <p>
+          بناء واجهات مستخدم سريعة، متجاوبة، وسهلة الاستخدام باستخدام أحدث الأطر
+          لضمان أفضل أداء وتجربة.
+        </p>
+        <span>⚡ التركيز: الأداء والسرعة</span>
+      </div>
+
+      <div class="card">
+        <h3>تصميم تجربة وواجهة المستخدم</h3>
+        <p>
+          تصميمات تركز على المستخدم من البحث والتخطيط
+          إلى واجهات جذابة تحقق أهداف العمل.
+        </p>
+        <span>🎯 التركيز: الجودة والنتائج</span>
+      </div>
+
+      <div class="card">
+        <h3>الحلول الخلفية المتكاملة</h3>
+        <p>
+          بنية تحتية قوية وآمنة تشمل قواعد بيانات وواجهات برمجية
+          قابلة للتوسع.
+        </p>
+        <span>🔒 التركيز: القوة والأمان</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY ME SECTION ========== -->
+<section class="section">
+  <div class="container fade-up delay-2">
+    <h2>التزام بالجودة، شغف بالتميز</h2>
+    <p>
+      في سوق مزدحم، ما يميزني هو التركيز على الشراكة الحقيقية
+      وتقديم أفضل جودة ممكنة في كل مرحلة.
+    </p>
+
+    <div class="why-list">
+      <div class="why-item">
+        <strong>جودة كود لا مثيل لها</strong>
+        <p>أكواد نظيفة، موثقة، وسهلة الصيانة.</p>
+      </div>
+
+      <div class="why-item">
+        <strong>تواصل شفاف</strong>
+        <p>تحديثات مستمرة وشراكة حقيقية من البداية للنهاية.</p>
+      </div>
+
+      <div class="why-item">
+        <strong>تصميم متميز</strong>
+        <p>واجهات لا تبدو رائعة فقط، بل تحقق نتائج فعلية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL CTA ========== -->
+<section class="section">
+  <div class="container final-cta fade-up delay-3">
+    <h2>هل أنت مستعد لرفع مستوى تواجدك الرقمي؟</h2>
+    <p>
+      إذا كنت تبحث عن التوازن المثالي بين السعر، الجودة،
+      والتصميم المبتكر، فلنبدأ الحديث الآن.
+    </p><br>
+    <a
+  href="https://wa.me/201094855679"
+  target="_blank"
+  class="btn primary"
+>
+  ابدأ المحادثة
+</a>
+  </div>
+</section>
+<!-- ================= END SECTIONS ================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= HOW I WORK ================= -->
+<style>
+  .how-i-work {
+    padding: 120px 20px;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: white;
+  }
+
+  .how-container {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .how-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .how-subtitle {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 70px;
+    opacity: 0.8;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .step {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(59,130,246,0.2);
+    padding: 30px;
+    border-radius: 18px;
+    transition: 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(59,130,246,0.15),
+      transparent
+    );
+    opacity: 0;
+    transition: 0.4s;
+  }
+
+  .step:hover::before {
+    opacity: 1;
+  }
+
+  .step:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 40px rgba(59,130,246,0.35);
+  }
+
+  .step-number {
+    font-size: 14px;
+    color: #3b82f6;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .step h3 {
+    margin-bottom: 12px;
+  }
+
+  .step p {
+    opacity: 0.85;
+    line-height: 1.7;
+  }
+</style>
+
+<section class="how-i-work">
+  <div class="how-container">
+
+    <h2 class="how-title">كيف أعمل؟</h2>
+    <p class="how-subtitle">
+      أنا لا أبدأ بالكود مباشرة.
+      أبدأ بالفهم، ثم التخطيط، ثم التنفيذ بدقة.
+      هذه هي طريقتي في تحويل الأفكار إلى حلول رقمية ناجحة.
+    </p>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">STEP 01</div>
+        <h3>فهم المشكلة</h3>
+        <p>
+          أبدأ بتحليل احتياجات المشروع وأهدافه،
+          لفهم المشكلة الحقيقية قبل كتابة أي سطر كود.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP 02</div>
+        <h3>تصميم الحل</h3>
+        <p>
+          أقوم بتصميم هيكل النظام وتجربة المستخدم،
+          لضمان البساطة، الأداء، وسهولة التطوير مستقبلًا.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP 03</div>
+        <h3>التنفيذ الذكي</h3>
+        <p>
+          أكتب كود نظيف ومنظم،
+          يركز على الجودة والأداء وقابلية التوسع.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">STEP 04</div>
+        <h3>الاختبار والتسليم</h3>
+        <p>
+          أختبر كل جزء بعناية،
+          ثم أسلّم مشروعًا مستقرًا وجاهزًا للاستخدام.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= END HOW I WORK ================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ========== COMPANY READINESS CHECK ========== -->
+<style>
+.company-check {
+  padding: 120px 20px;
+  background: linear-gradient(180deg, #020617, #0a0a0a);
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.company-box {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(255,255,255,0.04);
+  padding: 50px;
+  border-radius: 24px;
+  border: 1px solid rgba(59,130,246,0.25);
+}
+
+.company-box h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.company-box p.intro {
+  text-align: center;
+  opacity: 0.8;
+  margin-bottom: 50px;
+}
+
+.question {
+  margin-bottom: 35px;
+}
+
+.question h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.options button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.options button:hover {
+  border-color: #3b82f6;
+  background: rgba(59,130,246,0.12);
+}
+
+.result {
+  margin-top: 40px;
+  display: none;
+  background: rgba(59,130,246,0.08);
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.result p {
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+.start-chat {
+  margin-top: 30px;
+  padding: 16px 32px;
+  border-radius: 40px;
+  border: none;
+  background: #3b82f6;
+  color: black;
+  font-size: 16px;
+  cursor: pointer;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 rgba(59,130,246,0.6); }
+  70% { box-shadow: 0 0 35px rgba(59,130,246,0.9); }
+  100% { box-shadow: 0 0 0 rgba(59,130,246,0.6); }
+}
+</style>
+
+<section class="company-check">
+  <div class="company-box">
+
+    <h2>هل شركتك جاهزة للتنفيذ الرقمي؟</h2>
+    <p class="intro">
+      هذا التقييم السريع مخصص للشركات التي تبحث عن
+      حلول رقمية احترافية ومستقرة على المدى الطويل.
+    </p>
+
+    <!-- Q1 -->
+    <div class="question">
+      <h4>1. مرحلة المشروع الحالية:</h4>
+      <div class="options">
+        <button onclick="answer('stage','live')">منتج قائم يحتاج تطوير</button>
+        <button onclick="answer('stage','idea')">فكرة أو مشروع جديد</button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question">
+      <h4>2. الأولوية الأساسية:</h4>
+      <div class="options">
+        <button onclick="answer('priority','performance')">الأداء والاستقرار</button>
+        <button onclick="answer('priority','visual')">الشكل والهوية البصرية</button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question">
+      <h4>3. الرؤية طويلة المدى:</h4>
+      <div class="options">
+        <button onclick="answer('vision','scale')">التوسع والنمو</button>
+        <button onclick="answer('vision','quick')">حل سريع بزمن قصير</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result" id="result">
+      <p id="analysis"></p>
+
+      <button class="start-chat" onclick="startCompanyChat()">
+        ابدأ المحادثة كشركة
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+let answersCount = 0;
+let companyProfile = {
+  stage: "",
+  priority: "",
+  vision: ""
+};
+
+function answer(type, value) {
+  companyProfile[type] = value;
+  answersCount++;
+
+  if (answersCount >= 3) {
+    showCompanyResult();
+  }
+}
+
+function showCompanyResult() {
+  const box = document.getElementById("result");
+  const text = document.getElementById("analysis");
+
+  let resultText = "📊 تحليل مبدئي لحالة الشركة:\n\n";
+
+  resultText +=
+    companyProfile.stage === "live"
+      ? "✔️ لديكم منتج قائم، مما يسمح بتحسينات استراتيجية مدروسة.\n"
+      : "✔️ المشروع في مرحلة مبكرة، فرصة ممتازة لبناء أساس قوي من البداية.\n";
+
+  resultText +=
+    companyProfile.priority === "performance"
+      ? "✔️ التركيز على الأداء يدل على وعي تقني ونضج إداري.\n"
+      : "⚠️ سنعمل على موازنة الشكل مع الأداء لضمان نتائج حقيقية.\n";
+
+  resultText +=
+    companyProfile.vision === "scale"
+      ? "✔️ الرؤية طويلة المدى مناسبة لبناء نظام قابل للتوسع.\n"
+      : "⚠️ النتائج السريعة ممكنة ولكن تتطلب تخطيطًا دقيقًا.\n";
+
+  resultText +=
+    "\n📌 التقييم العام:\nشركتكم مرشحة بقوة للعمل على مشروع رقمي احترافي عند التخطيط الصحيح.";
+
+  text.textContent = resultText;
+  box.style.display = "block";
+}
+
+function startCompanyChat() {
+  const message =
+`مرحبًا،
+نحن شركة قمنا بإجراء تقييم الجاهزية الرقمية على موقعك.
+
+• مرحلة المشروع: ${companyProfile.stage}
+• الأولوية: ${companyProfile.priority}
+• الرؤية: ${companyProfile.vision}
+
+نرغب في مناقشة مشروعنا معك بشكل احترافي.`;
+
+  const encoded = encodeURIComponent(message);
+
+  setTimeout(() => {
+    window.open(
+      "https://wa.me/201094855679?text=" + encoded,
+      "_blank"
+    );
+  }, 1000);
+}
+</script>
+<!-- ========== END COMPANY READINESS CHECK ========== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= FINAL CLOSING SECTION ================= -->
+<style>
+.final-section {
+  padding: 140px 20px 80px;
+  background: radial-gradient(circle at top, #020617, #000);
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+.final-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(59,130,246,0.08),
+    transparent
+  );
+}
+
+.final-container {
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.final-title {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.final-text {
+  font-size: 18px;
+  opacity: 0.85;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.final-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.final-btn {
+  padding: 16px 34px;
+  border-radius: 40px;
+  border: 1px solid #3b82f6;
+  background: transparent;
+  color: #3b82f6;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.35s;
+  text-decoration: none;
+}
+
+.final-btn.primary {
+  background: #3b82f6;
+  color: black;
+}
+
+.final-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px rgba(59,130,246,0.6);
+}
+
+.signature {
+  margin-top: 80px;
+  font-size: 14px;
+  opacity: 0.6;
+}
+</style>
+
+<section class="final-section">
+  <div class="final-container">
+
+    <h2 class="final-title">هل حان وقت بناء شيء يستحق؟</h2>
+
+    <p class="final-text">
+      أنا لا أبحث عن تنفيذ سريع فقط،
+      بل عن شراكات تبني منتجات رقمية قوية،
+      مستقرة، وقابلة للنمو.
+      <br><br>
+      إذا كانت رؤيتك واضحة، أو حتى تحتاج إلى تنظيم،
+      فربما حان الوقت لبدء الحديث.
+    </p>
+
+    <div class="final-actions">
+      <a
+        href="https://wa.me/201094855679"
+        target="_blank"
+        class="final-btn primary"
+      >
+        ابدأ المحادثة
+      </a>
+
+      <a
+        href="portfolio.html"
+        class="final-btn"
+      >
+        مراجعة محفظة الأعمال
+      </a>
+    </div>
+
+    <div class="signature">
+      © <span id="year"></span> Engineer Hamdy — Building systems, not just websites.
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+<!-- ================= END FINAL SECTION ================= -->
+
+
+
+
+
+
+
+
+
+<!-- ========== BACK TO TOP BUTTON (LEFT SIDE) ========== -->
+<style>
+#backToTop {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #111;
+  color: #3b82f6;
+  border: 1px solid rgba(59,130,246,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: 0.35s ease;
+  z-index: 9999;
+}
+
+#backToTop.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#backToTop:hover {
+  background: #3b82f6;
+  color: black;
+  box-shadow: 0 0 25px rgba(59,130,246,0.7);
+}
+</style>
+
+<div id="backToTop" title="العودة للأعلى">↑</div>
+
+<script>
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script>
+<!-- ========== END BACK TO TOP BUTTON ========== -->
+</body>
+</html>
